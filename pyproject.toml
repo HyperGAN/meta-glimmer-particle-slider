@@ -17,6 +17,7 @@ test = ["pytest>=8,<10", "transformers>=5.15,<6"]
 
 [project.entry-points."particle_sliders.merge_backends"]
 meta-glimmer = "glimmer_slider.merge:merge"
+meta-glimmer-30b = "glimmer_slider.merge:merge"
 
 [tool.setuptools.packages.find]
 where = ["src"]
