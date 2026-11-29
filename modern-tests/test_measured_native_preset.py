@@ -97,7 +97,8 @@ def test_factory_example_and_summary_remain_portable():
     from glimmer_native.lifecycle import config
 
     text = (ROOT / "docs/measured-native-learning-rates.md").read_text()
-    block = re.search(r"```python\n(.*?)\n```", text, re.S).group(1)
+    section = text.split("## Historical RAW128 factory example\n", 1)[1].split("\n## ", 1)[0]
+    block = re.search(r"```python\n(.*?)\n```", section, re.S).group(1)
     tree = ast.parse(block)
     call = next(node for node in ast.walk(tree)
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)

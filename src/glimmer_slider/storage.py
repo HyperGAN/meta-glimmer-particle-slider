@@ -1,5 +1,6 @@
 """Separate portable inference artifacts from complete training continuations."""
 from contextlib import contextmanager
+import filecmp
 import json
 import os
 from pathlib import Path
@@ -24,12 +25,12 @@ class OutputStore:
         self.reserve_bytes = int(reserve_bytes)
 
     @contextmanager
-    def writing(self, name, estimated_bytes=0):
+    def writing(self, name, estimated_bytes=0, *, reuse_identical=False):
         relative = Path(name)
         if relative.is_absolute() or ".." in relative.parts or len(relative.parts) != 1:
             raise ValueError("Output name must be one relative filename")
         target = self.root / relative
-        if target.exists() or target.is_symlink():
+        if target.is_symlink() or (target.exists() and not reuse_identical):
             raise FileExistsError(target)
         if shutil.disk_usage(self.root).free < self.reserve_bytes + estimated_bytes:
             raise OSError("Insufficient free output storage with reserve")
@@ -38,7 +39,12 @@ class OutputStore:
         try:
             yield Path(tmp)
             # Atomic publication, refuses to replace a concurrently created file.
-            os.link(tmp, target)
+            try:
+                os.link(tmp, target)
+            except FileExistsError:
+                if (not reuse_identical or target.is_symlink() or not target.is_file()
+                        or not filecmp.cmp(tmp, target, shallow=False)):
+                    raise
         finally:
             os.unlink(tmp)
 
@@ -55,7 +61,7 @@ def validate_state(state, expected):
             raise ValueError("Expected upstream alpha=rank=8")
 
 
-def save_adapter(store, name, slider, *, state=None, kind=None, calibration=None, training=None):
+def save_adapter(store, name, slider, *, state=None, kind=None, calibration=None, training=None, reuse_identical=False):
     kind = kind or (STUDENT if slider.ordinary else TEACHER)
     if kind not in (TEACHER, STUDENT):
         raise ValueError("Unknown artifact kind")
@@ -71,7 +77,8 @@ def save_adapter(store, name, slider, *, state=None, kind=None, calibration=None
     record = dict(format=kind, upstream_revision=REVISION, rank=8, alpha=8,
                   base=slider.spec, calibration=calibration, training=training)
     tensors = {k: v.detach().cpu().contiguous().clone() for k, v in values.items()}
-    with store.writing(name, sum(t.numel()*t.element_size() for t in tensors.values()) + 65536) as path:
+    size = sum(t.numel()*t.element_size() for t in tensors.values()) + 65536
+    with store.writing(name, size, reuse_identical=reuse_identical) as path:
         save_file(tensors, str(path), metadata={"glimmer_slider": json.dumps(record, sort_keys=True)})
 
 

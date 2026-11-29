@@ -142,7 +142,7 @@ The configuration declares a fixed horizon, updates for this invocation, checkpo
 
 To continue training, set `resume` to a continuation checkpoint and keep the base, prepared data, evaluation protocol, seed, horizon, Torch version and upstream recipe unchanged. `updates` is additional work, bounded by the original horizon. Metrics use the same held-out states and training normalization at every checkpoint: RMS of `N(hθ) - N(h+)`, reported separately for Off, raw and EMA. This diagnostic is not the adversarial training loss. Generation evaluations likewise retain the same prompts and decoding protocol. No metric decrease is promised.
 
-OutputStore only writes single relative filenames beneath the configured output directory, keeps an 8 GiB disk reserve, publishes files atomically and refuses overwrites. On resume an existing initial metric receipt must match exactly. Outputs, weights, environments, checkpoints and credentials are excluded from Git. There are no cleanup or resource-allocation commands.
+OutputStore only writes single relative filenames beneath the configured output directory, keeps an 8 GiB disk reserve, publishes files atomically and refuses overwrites. On resume an existing initial metric receipt must match exactly. If export was interrupted after one teacher file was published, resuming the final checkpoint verifies that file byte for byte and writes the missing companion. Outputs, weights, environments, checkpoints and credentials are excluded from Git. There are no cleanup or resource-allocation commands.
 
 ## Verification limits
 
