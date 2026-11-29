@@ -11,6 +11,7 @@ from .upstream import REVISION
 
 
 MODEL = "meta-glimmer"
+STUDIO_MODEL = "meta-glimmer-30b"
 UNION = "particle-slider-native-union-v1"
 
 
@@ -78,7 +79,11 @@ def _cohort(path, model):
 def merge(request):
     from particle_slider_merging.union import write_union
 
-    return write_union(request, validate=_cohort)
+    if request["model"] not in (MODEL, STUDIO_MODEL):
+        raise ValueError("Expected the Meta Glimmer PG82 model")
+    # Keep a stable native model ID in the file so both CLI names can reopen
+    # and recursively combine artifacts created before or after the Studio alias.
+    return write_union({**request, "model": MODEL}, validate=_cohort)
 
 
 def read_components(bank, path):

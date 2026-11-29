@@ -180,7 +180,7 @@ Install the shared merge package and this product in the same environment.
 ```bash
 python -m pip install 'particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging'
 python -m pip install '.[merge]'
-particle-slider-merge --model meta-glimmer --slider first.safetensors 1.25 --slider second.safetensors -0.75 --out combined.safetensors
+particle-slider-merge --model meta-glimmer-30b --slider first.safetensors 1.25 --slider second.safetensors -0.75 --out combined.safetensors
 ```
 
-The result is one exact, independently routed adapter. Its outer strength scales the signed contributions together. Size grows with the source payloads. Load the result with load_adapter(model, identity, path), or pass it through describe into the resident sampler. PG82 particle teachers and raw distilled ordinary adapters can share one rack.
+Studio's `meta-glimmer-30b` and the original `meta-glimmer` CLI name select the same PG82 product. Both write the `meta-glimmer` native file identity, so their outputs load and nest interchangeably. The result is one exact, independently routed adapter. Its outer strength scales the signed contributions together. Size grows with the source payloads. Load the result with load_adapter(model, identity, path), or pass it through describe into the resident sampler. PG82 particle teachers and raw distilled ordinary adapters can share one rack.
