@@ -50,7 +50,7 @@ def test_train_resume_sample_distill_commands(tmp_path, monkeypatch, original_ap
     output = tmp_path / "train"
     cfg = dict(particle_sliders=str(original_api.root), snapshot="synthetic-fixture",
                output_dir=str(output), max_tokens=16, max_new_tokens=3,
-               horizon=8, updates=2, checkpoint_every=2, seed=7,
+               horizon=4, updates=2, checkpoint_every=2, seed=7,
                training=pairs, evaluation=evaluation, generation_evaluation=[messages("1 10")])
     path = tmp_path / "command.json"
     def run(command):
@@ -66,12 +66,26 @@ def test_train_resume_sample_distill_commands(tmp_path, monkeypatch, original_ap
     assert (output / "metrics-000002.json").read_bytes() == initial
     metrics = json.loads((output / "metrics-000004.json").read_text())
     assert set(metrics["generation"]["0"]) == {"off", "raw", "ema"}
-    cfg.update(adapter=str(output / "teacher-raw-000004.safetensors"), messages=messages("1 10"))
+    # An interruption between the two final exports must be recoverable from FULL4.
+    cfg["resume"] = str(output / "resume-000004.pt")
+    raw = output / "teacher-raw-000004.safetensors"
+    ema = output / "teacher-ema-000004.safetensors"
+    original_raw, original_ema = raw.read_bytes(), ema.read_bytes()
+    ema.unlink()
+    run("train")
+    assert raw.read_bytes() == original_raw
+    assert ema.read_bytes() == original_ema
+    raw.write_bytes(b"unrelated existing artifact")
+    with pytest.raises(FileExistsError):
+        run("train")
+    assert raw.read_bytes() == b"unrelated existing artifact"
+    raw.write_bytes(original_raw)
+    cfg.update(adapter=str(raw), messages=messages("1 10"))
     run("sample")
     cfg.update(output_dir=str(tmp_path / "distill"), calibration=[messages("1 3 6"), messages("1 5 9")])
     run("distill")
     student, record = load_adapter(copy.deepcopy(base), IDENTITY, tmp_path / "distill/ordinary-lora.safetensors")
     assert student.ordinary
     assert len(record["calibration"]["teacher_sha256"]) == 64
-    assert calls == ["synthetic_host"] * 4
+    assert calls == ["synthetic_host"] * 6
     capsys.readouterr()

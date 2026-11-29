@@ -81,8 +81,11 @@ def main():
                 report()
                 trainer.save(store, f"resume-{trainer.step_index:06d}.pt")
         provenance = dict(step=trainer.step_index, contract=trainer.contract)
-        save_adapter(store, f"teacher-raw-{trainer.step_index:06d}.safetensors", slider, training=dict(provenance, weights="raw"))
-        save_adapter(store, f"teacher-ema-{trainer.step_index:06d}.safetensors", slider, state=trainer.ema, training=dict(provenance, weights="ema"))
+        resuming = bool(cfg.get("resume"))
+        save_adapter(store, f"teacher-raw-{trainer.step_index:06d}.safetensors", slider,
+                     training=dict(provenance, weights="raw"), reuse_identical=resuming)
+        save_adapter(store, f"teacher-ema-{trainer.step_index:06d}.safetensors", slider,
+                     state=trainer.ema, training=dict(provenance, weights="ema"), reuse_identical=resuming)
     else:
         slider, _ = load_adapter(model, identity, cfg["adapter"])
         if args.command == "sample":
