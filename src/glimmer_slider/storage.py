@@ -84,6 +84,12 @@ def save_adapter(store, name, slider, *, state=None, kind=None, calibration=None
 
 def load_adapter(model, identity, path, *, execution="cpu"):
     path = Path(path)
+    with safe_open(str(path), framework="pt", device="cpu") as handle:
+        union = "particle_slider_union" in (handle.metadata() or {})
+    if union:
+        from particle_slider_merging.union import read_manifest
+        from .merge import MODEL, SingleUnion
+        return SingleUnion(model, identity, path, execution=execution), read_manifest(path, model=MODEL)
     if path.stat().st_size > 512 * 1024**2:
         raise ValueError("Portable adapter exceeds 512 MiB limit")
     with safe_open(str(path), framework="pt", device="cpu") as handle:

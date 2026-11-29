@@ -172,3 +172,15 @@ historical training engine until the `legacy` extra is selected.
 ## Optional modern explicit fresh initialization
 
 The [shared standalone scoped initialization API](docs/explicit-fresh-initialization.md) provides an opt-in completed-cache route for the modern Meta interface. This historical package and its defaults, checkpoints and entrypoints are unchanged.
+
+## Merge trained sliders
+
+Install the shared merge package and this product in the same environment.
+
+```bash
+python -m pip install 'particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging'
+python -m pip install '.[merge]'
+particle-slider-merge --model meta-glimmer --slider first.safetensors 1.25 --slider second.safetensors -0.75 --out combined.safetensors
+```
+
+The result is one exact, independently routed adapter. Its outer strength scales the signed contributions together. Size grows with the source payloads. Load the result with load_adapter(model, identity, path), or pass it through describe into the resident sampler. PG82 particle teachers and raw distilled ordinary adapters can share one rack.

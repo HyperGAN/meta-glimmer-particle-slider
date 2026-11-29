@@ -83,6 +83,14 @@ def verify_final_ordinary(artifact):
 
 def describe(path, *, id, title, qualification):
     path = Path(path).resolve(strict=True)
+    with safe_open(str(path), framework='pt', device='cpu') as handle:
+        union = "particle_slider_union" in (handle.metadata() or {})
+    if union:
+        from .merge import MODEL, UNION
+        from particle_slider_merging.union import read_manifest
+        read_manifest(path, model=MODEL)
+        return Artifact(id, title, str(path), hashlib.sha256(path.read_bytes()).hexdigest(),
+                        UNION, 0, qualification)
     if path.stat().st_size > 512*1024**2:
         raise ValueError('Adapter exceeds portable size cap')
     with safe_open(str(path), framework='pt', device='cpu') as handle:
@@ -202,6 +210,10 @@ class ResidentSliders:
             path = Path(artifact.path)
             if hashlib.sha256(path.read_bytes()).hexdigest() != artifact.sha256:
                 raise ValueError('Artifact changed since catalog snapshot')
+            if artifact.kind == 'particle-slider-native-union-v1':
+                from .merge import read_components
+                self.adapters[artifact.id] = read_components(self, path)
+                continue
             with safe_open(str(path), framework='pt', device='cpu') as handle:
                 record = json.loads((handle.metadata() or {}).get('glimmer_slider', '{}'))
             if (record.get('base') != self.spec or record.get('upstream_revision') != REVISION
@@ -266,11 +278,15 @@ class ResidentSliders:
             if key in self._cache:
                 self._cache.move_to_end(key)
                 return self._cache[key]
+            components = []
+            for sid, strength in strengths:
+                source = snapshot.adapters[sid]
+                for adapter, inner in getattr(source, 'components', ((source, 1.),)):
+                    components.append((adapter, strength * inner))
             plan = []
             for i in range(len(self.targets)):
                 down, up, particles = [], [], []
-                for sid, strength in strengths:
-                    adapter = snapshot.adapters[sid]
+                for adapter, strength in components:
                     part = adapter.branches[str(i)]
                     if adapter.particle:
                         if self.particle_execution == 'scripted':
