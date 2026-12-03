@@ -4,26 +4,24 @@
     "installation": "standalone-only; do not co-install the historical distribution",
     "namespace": "glimmer_modern",
     "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
-    "commit": "fc2fcfc98d13db0a7f313a613459f2793c89a7a9",
-    "review": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/13",
+    "commit": "3e80cc97d50a4516bdf246e2e52e9b0eb3e610f7",
+    "review": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/28",
     "distribution": "meta-glimmer-modern-response",
-    "particlegan_version": "0.11.0",
-    "core_commit": "c13890f8e2a1ecf1dc8eb9f2a37f9187cb9fea78",
-    "cohort": "glimmer-modern-final-hidden-hg-hndl-engine-v5-cpu",
+    "particlegan_version": "0.16.0",
+    "core_commit": "317e0c1c1a234db5d440ab3fad97f50b62e0a04b",
+    "cohort": "glimmer-modern-final-hidden-hg-hndl-engine-v6-cpu",
     "qualification": "width-12 FP32 CPU protocol fixture only; native Glimmer unqualified",
-    "verification": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/13",
+    "verification": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/28",
     "learning_rates": {
       "keys": [
         "lr",
         "d_lr_mult",
         "prior_lr_mult"
       ],
-      "default_lr": 0.012,
-      "default_d_lr_mult": 1.5,
-      "default_prior_lr_mult": 2.5,
-      "native_calibrated": false
+      "native_calibrated": false,
+      "default": "official recipe"
     },
-    "distribution_version": "0.2.0",
+    "distribution_version": "0.3.0",
     "fresh_training_required": true
   },
   "historical": {
@@ -91,6 +89,40 @@
     "fresh_training_required": true
   },
   "native_next": {
+    "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
+    "commit": "3e80cc97d50a4516bdf246e2e52e9b0eb3e610f7",
+    "subdirectory": "native-candidate",
+    "core_commit": "317e0c1c1a234db5d440ab3fad97f50b62e0a04b",
+    "particlegan_version": "0.16.0",
+    "scope": "CPU software checks for fresh RAW-only native API"
+  },
+  "historical_modern_pg0110": {
+    "installation": "standalone-only; do not co-install the historical distribution",
+    "namespace": "glimmer_modern",
+    "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
+    "commit": "fc2fcfc98d13db0a7f313a613459f2793c89a7a9",
+    "review": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/13",
+    "distribution": "meta-glimmer-modern-response",
+    "particlegan_version": "0.11.0",
+    "core_commit": "c13890f8e2a1ecf1dc8eb9f2a37f9187cb9fea78",
+    "cohort": "glimmer-modern-final-hidden-hg-hndl-engine-v5-cpu",
+    "qualification": "width-12 FP32 CPU protocol fixture only; native Glimmer unqualified",
+    "verification": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/13",
+    "learning_rates": {
+      "keys": [
+        "lr",
+        "d_lr_mult",
+        "prior_lr_mult"
+      ],
+      "default_lr": 0.012,
+      "default_d_lr_mult": 1.5,
+      "default_prior_lr_mult": 2.5,
+      "native_calibrated": false
+    },
+    "distribution_version": "0.2.0",
+    "fresh_training_required": true
+  },
+  "historical_native_pg0110": {
     "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
     "commit": "fc2fcfc98d13db0a7f313a613459f2793c89a7a9",
     "subdirectory": "native-candidate",
