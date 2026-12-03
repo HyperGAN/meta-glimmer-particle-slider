@@ -1,1 +1,1 @@
-meta-glimmer-modern-response @ git+https://github.com/HyperGAN/glimmer-particle-sliders.git@fc2fcfc98d13db0a7f313a613459f2793c89a7a9
+meta-glimmer-modern-response @ git+https://github.com/HyperGAN/glimmer-particle-sliders.git@3e80cc97d50a4516bdf246e2e52e9b0eb3e610f7

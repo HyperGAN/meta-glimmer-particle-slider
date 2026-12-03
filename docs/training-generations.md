@@ -2,11 +2,11 @@
 
 New training uses the standalone `glimmer_modern` package from
 Glimmer’s current source. The verified install pins Particle Sliders core
-0.15.1 and ParticleGAN 0.11.0. Use the separate `glimmer_native` package for
+0.16.0 and ParticleGAN 0.16.0. Use the separate `glimmer_native` package for
 the native API. Both use RAW current weights.
 
 The default modern profile admits a synthetic width-12 FP32 CPU model. It
-uses the shared ParticleGAN game with an explicit BiSPF recipe and a routed
+uses the shared ParticleGAN game with stock Unified v17 and a routed
 128 × 4 particle bank. The earlier native preset and its measured results
 retain their original source pins. [Current immutable pins](training-generations.json).
 
@@ -20,7 +20,7 @@ environment: the modern product's package-isolation contract requires the
 ```sh
 python -m venv .venv-modern
 . .venv-modern/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
+python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.13,<3'
 python -m pip install -r requirements-modern.txt
 python -m pip check
 ```
@@ -91,7 +91,7 @@ using the historical loader and exact source revision for these artifacts:
 ```sh
 python -m venv .venv-legacy
 . .venv-legacy/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
+python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.13,<3'
 python -m pip install '.[legacy,test]'
 git clone https://github.com/HyperGAN/particle-sliders.git ../particle-sliders-pg82
 git -C ../particle-sliders-pg82 checkout 1f5b380d317b73779a8aeab63b6bec0093c2c65c

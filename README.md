@@ -156,7 +156,8 @@ Code is MIT licensed; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Upstrea
 
 For new training, install the standalone Glimmer software using
 `requirements-modern.txt` in a fresh environment. That pin installs Particle
-Sliders core 0.15.1 and ParticleGAN 0.11.0. The [training guide](docs/training-generations.md)
+Sliders core 0.16.0 and ParticleGAN 0.16.0 with stock Unified v17. The
+[training guide](docs/training-generations.md)
 covers current CPU and native interfaces alongside earlier measurements.
 
 The `glimmer_slider` commands, showcase and 20 published controls above are
