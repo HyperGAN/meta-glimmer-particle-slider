@@ -4,7 +4,7 @@
     "distribution": "glimmer-particle-vibe",
     "version": "0.2.0",
     "entrypoint": "glimmer-vibe",
-    "commit": "18802b3cd370c55812c07324303b0b8bca064ad6",
+    "commit": "2c33cff2bc72c87ee09eb69bd8b19b5ef04b51d0",
     "subdirectory": "vibe",
     "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
     "formulation": "anima-2b-v2",
