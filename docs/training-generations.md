@@ -1,6 +1,21 @@
 # Current training and historical reproduction
 
-New training uses the standalone `glimmer_modern` package from
+For fresh Muse Glimmer training, install the product's native Vibe worker from
+this checkout in a Python 3.12 CUDA environment. It uses the Anima V2 paired
+recipe on all native attention Q/K/V/O projections. Set `MODEL_SNAPSHOT` to
+your pinned model directory and provide the teacher reader credentials in the
+environment.
+
+```sh
+python -m pip install -r requirements-native-vibe.txt
+glimmer-vibe --snapshot "$MODEL_SNAPSHOT" --vibe "Answer in short, clearly rhyming couplets" --out rhyming
+```
+
+The release and product training instructions are in [the native Glimmer change](https://github.com/HyperGAN/glimmer-particle-sliders/pull/29).
+
+## Earlier response cohorts
+
+The earlier training path uses the standalone `glimmer_modern` package from
 Glimmer’s current source. The verified install pins Particle Sliders core
 0.16.0 and ParticleGAN 0.16.0. Use the separate `glimmer_native` package for
 the native API. Both use RAW current weights.
@@ -10,7 +25,7 @@ uses the shared ParticleGAN game with stock Unified v17 and a routed
 128 × 4 particle bank. The earlier native preset and its measured results
 retain their original source pins. [Current immutable pins](training-generations.json).
 
-## New training destination
+## Reproduce the CPU response fixture
 
 Use a new Python 3.11–3.14 environment, install CPU PyTorch, then install the
 standalone package. Do not install this historical distribution in that

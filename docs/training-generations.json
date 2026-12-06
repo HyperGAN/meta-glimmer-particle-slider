@@ -1,5 +1,16 @@
 {
   "schema": "glimmer-training-generations-v1",
+  "fresh_native": {
+    "distribution": "glimmer-particle-vibe",
+    "version": "0.2.0",
+    "entrypoint": "glimmer-vibe",
+    "commit": "172515aa1d672a1ae144d615a69bfc171b15d51b",
+    "subdirectory": "vibe",
+    "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
+    "formulation": "anima-2b-v2",
+    "particlegan_version": "0.16.2",
+    "review": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/29"
+  },
   "modern": {
     "installation": "standalone-only; do not co-install the historical distribution",
     "namespace": "glimmer_modern",

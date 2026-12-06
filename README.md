@@ -21,10 +21,7 @@ particle and distilled LoRA downloads, and hover/focus/tap explanations.
 
 Historical text-tower integration for [Muse Glimmer](https://dev.meta.ai/docs/muse-glimmer), using the original [HyperGAN/particle-sliders](https://github.com/HyperGAN/particle-sliders) ParticleGAN training API. This is a library, local command-line runner and private particle Slider Studio. Model weights and a hosted service are not included.
 
-New ParticleGAN training follows the [current standalone routes](docs/training-generations.md):
-set `ema_decay=None` explicitly and use RAW evaluation, export and inference,
-without EMA comparisons. The historical training settings and published weights
-below retain their original recipe for reproduction.
+Fresh native Muse Glimmer jobs use the `glimmer-vibe` worker with the Anima V2 paired objective, rank-16 attention adapters and stock ParticleGAN 0.16.2. The historical published controls retain their original source and loader. [Install the native worker or reproduce a prior cohort](docs/training-generations.md).
 
 **Model downloads:** [ntc-ai/glimmer-particle-sliders on Hugging Face](https://huggingface.co/ntc-ai/glimmer-particle-sliders).
 
