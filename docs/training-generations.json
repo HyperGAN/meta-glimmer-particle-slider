@@ -4,12 +4,16 @@
     "distribution": "glimmer-particle-vibe",
     "version": "0.2.0",
     "entrypoint": "glimmer-vibe",
-    "commit": "df98c3d67ac727e05a92d92b7c1c051cf39a3fc6",
+    "commit": "ebe155a70896cd1b20636f17c5752855ae577321",
     "subdirectory": "vibe",
     "repository": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
-    "formulation": "anima-2b-v2",
+    "formulation": "particle-joint2-r16-v1",
+    "core_version": "0.17.0",
+    "previous_formulation": "anima-2b-v2",
+    "previous_commit": "df98c3d67ac727e05a92d92b7c1c051cf39a3fc6",
     "particlegan_version": "0.17.0",
-    "review": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/29"
+    "review": "HyperGAN/glimmer-particle-sliders branch feat/joint2-winner (joint2 port)",
+    "previous_review": "https://github.com/HyperGAN/glimmer-particle-sliders/pull/29"
   },
   "modern": {
     "installation": "standalone-only; do not co-install the historical distribution",

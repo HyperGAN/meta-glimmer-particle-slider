@@ -1,8 +1,12 @@
 # Current training and historical reproduction
 
 For fresh Muse Glimmer training, install the product's native Vibe worker from
-this checkout in a Python 3.12 CUDA environment. It uses the Anima V2 paired
-recipe on all native attention Q/K/V/O projections. Set `MODEL_SNAPSHOT` to
+this checkout in a Python 3.12 CUDA environment. It trains the
+`particle-joint2-r16-v1` recipe, the current leaderboard winner, on all native
+attention Q/K/V/O projections: rank-16 shared-net branches with one shared
+width-384 mixing net and a 256 × 4 bank, the joint2 comparator critic, and stock
+Unified v17 on ParticleGAN 0.17.0 with Particle Sliders Core 0.17.0. Earlier
+`anima-2b-v2` (cycle28) RAWs still load. Set `MODEL_SNAPSHOT` to
 your pinned model directory and provide the teacher reader credentials in the
 environment.
 
