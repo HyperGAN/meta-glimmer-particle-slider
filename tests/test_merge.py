@@ -7,6 +7,8 @@ from glimmer_slider.storage import load_adapter
 from test_pipeline import IDENTITY
 from test_sampling_speed import raw_banks
 
+pytestmark = pytest.mark.historical  # every test builds glimmer_slider.host sliders
+
 
 @pytest.mark.parametrize("model_id", ["meta-glimmer", "meta-glimmer-30b"])
 def test_one_file_replays_independent_particle_and_ordinary_contributions(

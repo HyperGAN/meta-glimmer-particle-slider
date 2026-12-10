@@ -16,6 +16,7 @@ def test_validation_default_and_invalid():
  for scopes in [{'bad':'both'},{'a':'wrong'},[]]:
   with pytest.raises(ValueError):LabeledRequest.parse(dict(prompt='Hi',scopes=scopes),['a'])
 
+@pytest.mark.historical
 def test_real_projection_gating_mixed_scopes_and_restoration(raw_banks):
  _,_,model,_,bank=raw_banks;ids=torch.tensor([[1,3,6]]);snap=bank.snapshot();mix={'raw1':1.5,'raw2':-.75}
  def logits(values):
@@ -38,6 +39,7 @@ def test_real_projection_gating_mixed_scopes_and_restoration(raw_banks):
  with torch.inference_mode(),bank.using({'raw1':2},snap):pass
  assert snap.adapters['raw1']._raw_programs[0] is program
 
+@pytest.mark.historical
 def test_backend_gates_actual_forwards_across_split_and_malformed_headers(raw_banks):
  import threading
  from glimmer_slider.sampler_stream import StreamingBackend

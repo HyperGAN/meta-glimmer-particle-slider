@@ -11,6 +11,8 @@ from glimmer_slider.sampler import ResidentSliders, describe
 from glimmer_slider.storage import OutputStore, save_adapter
 from test_pipeline import TinyCausal, IDENTITY
 
+pytestmark = pytest.mark.historical  # every test builds glimmer_slider.host sliders
+
 
 @pytest.fixture
 def raw_banks(tmp_path):
