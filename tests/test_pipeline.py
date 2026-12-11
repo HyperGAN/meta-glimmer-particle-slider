@@ -121,6 +121,7 @@ def test_direct_game_and_training_updates(original_api, monkeypatch):
     assert set(trainer.metrics()) == {"step", "off_rms", "raw_rms", "ema_rms", "evaluation_sha256"}
 
 
+@pytest.mark.historical
 def test_full_resume_is_exact(tmp_path):
     model, _, slider, trainer = setup()
     for _ in range(4):
@@ -147,6 +148,7 @@ def test_full_resume_is_exact(tmp_path):
     assert torch.equal(trainer.sampler.state_dict()["rngs"]["noise"], resumed.sampler.state_dict()["rngs"]["noise"])
 
 
+@pytest.mark.historical
 def test_trained_teacher_reload_zero_and_identity(tmp_path):
     model, baseline, slider, trainer = setup()
     trainer.step(); trainer.step()
@@ -198,6 +200,7 @@ def test_upstream_ridge_keeps_up_and_ordinary_reload(tmp_path, original_api, mon
         assert torch.equal(model(inputs[0]).logits, baseline(inputs[0]).logits)
 
 
+@pytest.mark.historical
 def test_data_alignment_and_resume_contract(tmp_path):
     model, _, slider, trainer = setup()
     row = trainer.training[0]
@@ -224,6 +227,7 @@ def test_tokenizer_return_contract(value):
         prompt_ids(Tokenizer(), [], max_tokens=1)
 
 
+@pytest.mark.historical
 def test_sampling_is_live_and_keeps_raw_tokens():
     model, _, slider, _ = setup()
     class Tokenizer:
@@ -301,6 +305,7 @@ def test_current_stamp_and_original_ar_game_are_equivalent(original_api):
         assert torch.equal(a, b)
 
 
+@pytest.mark.historical
 def test_corrupt_teacher_rolls_back_attachment(tmp_path):
     from safetensors import safe_open
     model, _, slider, _ = setup()
@@ -318,7 +323,7 @@ def test_corrupt_teacher_rolls_back_attachment(tmp_path):
     restored.detach()
 
 
-def test_native_ram_gate_and_preflight_before_model(tmp_path, monkeypatch):
+def test_native_ram_gate_and_preflight_before_model(tmp_path, monkeypatch, host_ram_reserve):
     import sys
     from glimmer_slider import MODEL_REVISION
     root = tmp_path / MODEL_REVISION
