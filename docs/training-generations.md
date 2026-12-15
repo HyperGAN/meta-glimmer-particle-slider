@@ -5,7 +5,7 @@ this checkout in a Python 3.12 CUDA environment. It trains the
 `particle-joint2-r16-v1` recipe, the current leaderboard winner, on all native
 attention Q/K/V/O projections: rank-16 shared-net branches with one shared
 width-384 mixing net and a 256 × 4 bank, the joint2 comparator critic, and stock
-Unified v20 on ParticleGAN 0.18.0 with Particle Sliders Core 0.18.0. Earlier
+Unified v20 on ParticleGAN 0.18.1 with Particle Sliders Core 0.18.1. Earlier
 `anima-2b-v2` (cycle28) RAWs still load. Set `MODEL_SNAPSHOT` to
 your pinned model directory and provide the teacher reader credentials in the
 environment.
@@ -15,13 +15,13 @@ python -m pip install -r requirements-native-vibe.txt
 glimmer-vibe --snapshot "$MODEL_SNAPSHOT" --vibe "Answer in short, clearly rhyming couplets" --out rhyming
 ```
 
-The release and product training instructions are in [the native Glimmer change](https://github.com/HyperGAN/glimmer-particle-sliders/pull/37).
+The release and product training instructions are in [the native Glimmer change](https://github.com/HyperGAN/glimmer-particle-sliders/pull/44).
 
 ## Earlier response cohorts
 
 The earlier training path uses the standalone `glimmer_modern` package from
 Glimmer’s current source. The verified install pins Particle Sliders core
-0.18.0 and ParticleGAN 0.18.0. Use the separate `glimmer_native` package for
+0.18.1 and ParticleGAN 0.18.1. Use the separate `glimmer_native` package for
 the native API. Both use RAW current weights.
 
 The default modern profile admits a synthetic width-12 FP32 CPU model. It
