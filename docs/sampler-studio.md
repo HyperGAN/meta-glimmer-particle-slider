@@ -97,12 +97,12 @@ Programs belong to immutable adapter objects, are reused across strengths and
 toggles, and are replaced for new checkpoint hashes. Mixture plans are bounded and
 include checkpoint hashes. Catalog publication is atomic between requests; old
 snapshots keep their original adapters. No base reload is needed for alpha changes.
-The program uses TorchScript, which PyTorch 2.16 removes, so this package
-requires an earlier PyTorch. There is no silent fallback to `eager`.
+The program is a flat `torch.fx` graph; PyTorch 2.16 removed the TorchScript
+calls it used before. There is no silent fallback to `eager`.
 
-Prior operator measurements on the pinned full Glimmer host found median 1.155×
-one-slider and 1.256× three-slider speedups across twelve paired comparisons.
-Those comparisons passed exact prefill/cached-decode logits, tokens, text and
+Prior operator measurements, taken with the earlier TorchScript program on the
+pinned full Glimmer host, found median 1.155× one-slider and 1.256× three-slider
+speedups across twelve paired comparisons. Those comparisons passed exact prefill/cached-decode logits, tokens, text and
 provenance checks. They used two prompts and two repeats; long-context behavior
 and other hardware were not established. First use has compilation cost. These
 are prior evidence for this core, not a fresh benchmark of this PR's launch wrapper.
