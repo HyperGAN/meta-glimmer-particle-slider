@@ -97,8 +97,8 @@ Programs belong to immutable adapter objects, are reused across strengths and
 toggles, and are replaced for new checkpoint hashes. Mixture plans are bounded and
 include checkpoint hashes. Catalog publication is atomic between requests; old
 snapshots keep their original adapters. No base reload is needed for alpha changes.
-TorchScript is deprecated in the installed PyTorch runtime. Use the explicit
-`eager` configuration if incompatible; there is no silent fallback.
+The program uses TorchScript, which PyTorch 2.16 removes, so this package
+requires an earlier PyTorch. There is no silent fallback to `eager`.
 
 Prior operator measurements on the pinned full Glimmer host found median 1.155×
 one-slider and 1.256× three-slider speedups across twelve paired comparisons.
