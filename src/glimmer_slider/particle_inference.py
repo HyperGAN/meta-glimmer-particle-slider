@@ -6,6 +6,9 @@ transpose work. The graph records the original operations and runs no numerical
 optimizations. Native CUDA equivalence and timing must still pass before this
 option is promoted.
 """
+from functools import partial
+from operator import attrgetter
+
 from torch import fx, nn
 
 
@@ -30,4 +33,14 @@ def freeze_raw_particle(branch, particles):
         raise ValueError('Raw particle programs require frozen inference parameters')
     # Do not freeze the host or change the resident adapter's state_dict.
     program = RawParticleProgram(branch, particles).eval()
-    return fx.GraphModule(program, _FlatTracer().trace(program))
+    graph = _FlatTracer().trace(program)
+    # Pass the tensors as arguments. Finding them through nested modules on
+    # every call costs about as much as calling the original modules.
+    tensors = {}
+    for node in list(graph.nodes):
+        if node.op == 'get_attr':
+            tensors[node.name] = attrgetter(node.target)(program)
+            with graph.inserting_before(node):
+                node.replace_all_uses_with(graph.placeholder(node.name))
+            graph.erase_node(node)
+    return partial(fx.GraphModule(nn.Module(), graph).forward, **tensors)
