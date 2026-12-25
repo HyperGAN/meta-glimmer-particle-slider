@@ -7,8 +7,7 @@ name = "meta-glimmer-particle-slider"
 version = "0.1.0"
 description = "Historical Glimmer integration; current training lives in glimmer-particle-sliders"
 requires-python = ">=3.11"
-# PyTorch 2.16 removes torch.jit.script and torch.jit.freeze, which the "scripted" particle option uses.
-dependencies = ["torch>=2.6,<2.16", "safetensors==0.8.0"]
+dependencies = ["torch>=2.6,<3", "safetensors==0.8.0"]
 
 [project.optional-dependencies]
 merge = ["particle-slider-merging>=0.2,<0.3"]
