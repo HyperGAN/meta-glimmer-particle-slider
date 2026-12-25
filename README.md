@@ -192,7 +192,7 @@ The [shared standalone scoped initialization API](docs/explicit-fresh-initializa
 Install the shared merge package and this product in the same environment.
 
 ```bash
-python -m pip install 'particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging'
+python -m pip install 'particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@70d98a31177c440e23497ae988e235cc502def20#subdirectory=packages/particle-slider-merging'
 python -m pip install '.[merge]'
 particle-slider-merge --model meta-glimmer-30b --slider first.safetensors 1.25 --slider second.safetensors -0.75 --out combined.safetensors
 ```
