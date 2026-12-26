@@ -1,1 +1,1 @@
-glimmer-particle-vibe @ git+https://github.com/HyperGAN/glimmer-particle-sliders.git@1432eb72e06b422dd1b25530858dc3d5b0f78737#subdirectory=vibe
+glimmer-particle-vibe @ git+https://github.com/HyperGAN/glimmer-particle-sliders.git@73bde04c6daf12095e5b5e5379ce0769a279787a#subdirectory=vibe

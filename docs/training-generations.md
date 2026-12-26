@@ -5,7 +5,10 @@ this checkout in a Python 3.12 CUDA environment. It trains the
 `particle-joint2-r16-v1` recipe, the current leaderboard winner, on all native
 attention Q/K/V/O projections: rank-16 shared-net branches with one shared
 width-384 mixing net and a 256 × 4 bank, the joint2 comparator critic, and stock
-Unified v20 on ParticleGAN 0.18.1 with Particle Sliders Core 0.18.1. Earlier
+Unified v22 on ParticleGAN 0.20.1 with Particle Sliders Core 0.20.1.
+For a fresh run, Export v2 calibrates the up projections on training rows before
+strength selection and distillation. Keep the delivered RAW file with its
+`.export-v2.json` receipt. Earlier
 `anima-2b-v2` (cycle28) RAWs still load. Set `MODEL_SNAPSHOT` to
 your pinned model directory and provide the teacher reader credentials in the
 environment.
@@ -15,7 +18,8 @@ python -m pip install -r requirements-native-vibe.txt
 glimmer-vibe --snapshot "$MODEL_SNAPSHOT" --vibe "Answer in short, clearly rhyming couplets" --out rhyming
 ```
 
-The release and product training instructions are in [the native Glimmer change](https://github.com/HyperGAN/glimmer-particle-sliders/pull/44).
+See [Glimmer’s Export v2 release](https://github.com/HyperGAN/glimmer-particle-sliders/pull/52)
+for the worker and its tests.
 
 ## Earlier response cohorts
 
