@@ -21,7 +21,7 @@ particle and distilled LoRA downloads, and hover/focus/tap explanations.
 
 Historical text-tower integration for [Muse Glimmer](https://dev.meta.ai/docs/muse-glimmer), using the original [HyperGAN/particle-sliders](https://github.com/HyperGAN/particle-sliders) ParticleGAN training API. This is a library, local command-line runner and private particle Slider Studio. Model weights and a hosted service are not included.
 
-Fresh native Muse Glimmer jobs use the `glimmer-vibe` worker with the `particle-joint2-r16-v1` formulation (the current leaderboard winner): rank-16 shared-net attention adapters with one shared mixing net, the joint2 comparator critic and stock Unified v20 on ParticleGAN 0.18.1 with Particle Sliders Core 0.18.1. The historical published controls retain their original source and loader. [Install the native worker or reproduce a prior cohort](docs/training-generations.md).
+Fresh native Muse Glimmer jobs use the `glimmer-vibe` worker with the `particle-joint2-r16-v1` formulation, rank-16 shared-net attention adapters, one shared mixing net and the joint2 comparator critic. The worker runs Unified v22 on ParticleGAN 0.20.1 and Particle Sliders Core 0.20.1. Export v2 calibrates the up projections before strength selection and distillation. The historical published controls retain their original source and loader. [Install the native worker or reproduce a prior cohort](docs/training-generations.md).
 
 **Model downloads:** [ntc-ai/glimmer-particle-sliders on Hugging Face](https://huggingface.co/ntc-ai/glimmer-particle-sliders).
 
@@ -167,9 +167,10 @@ Code is MIT licensed; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Upstrea
 
 ## Choose the training generation
 
-For new training, install the standalone Glimmer software using
-`requirements-modern.txt` in a fresh environment. That pin installs Particle
-Sliders core 0.18.1 and ParticleGAN 0.18.1 with stock Unified v20. The
+For new training, install `requirements-native-vibe.txt` in a fresh environment.
+To reproduce the earlier CPU response fixture, install `requirements-modern.txt`
+separately. It pins Particle Sliders Core 0.18.1 and ParticleGAN 0.18.1
+with stock Unified v20. The
 [training guide](docs/training-generations.md)
 covers current CPU and native interfaces alongside earlier measurements.
 

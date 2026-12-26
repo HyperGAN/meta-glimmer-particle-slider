@@ -14,6 +14,18 @@ def load(relative):
     return json.loads((ROOT / relative).read_text())
 
 
+def test_fresh_native_install_tracks_the_current_vibe_worker():
+    fresh = load("docs/training-generations.json")["fresh_native"]
+    install = (ROOT / "requirements-native-vibe.txt").read_text().strip()
+    assert install == (
+        f"{fresh['distribution']} @ git+{fresh['repository']}@{fresh['commit']}"
+        f"#subdirectory={fresh['subdirectory']}"
+    )
+    assert fresh["core_version"] == fresh["particlegan_version"] == "0.20.1"
+    assert fresh["preset"] == "unified_v22"
+    assert fresh["export_policy"] == "paired-up-v2"
+
+
 def test_exact_rates_and_multipliers():
     preset = load("presets/meta-pg095-native-nf4-128.json")
     options = preset["session_options"]
